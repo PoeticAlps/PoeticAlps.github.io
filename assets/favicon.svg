@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>PoeticAlps · 园</title>
+  <rect x="0" y="0" width="64" height="64" rx="10" fill="#b5342b"/>
+  <rect x="5" y="5" width="54" height="54" rx="7" fill="none" stroke="#f7e9e4" stroke-width="1.4" opacity=".55"/>
+  <g fill="none" stroke="#fdf4f0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 12 H50 V52 H14 Z"/>
+    <path d="M20 22 H44"/>
+    <path d="M18 30 H46"/>
+    <path d="M27 30 C27 38 24 44 19 48"/>
+    <path d="M35 30 V43 C35 47 39 48 45 45"/>
+  </g>
+</svg>
