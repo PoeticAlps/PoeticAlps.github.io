@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用 Blender bpy“写”出一座圆明园 — PoeticAlps</title>
+<meta name="description" content="用 Blender bpy 做程序化考据建模：从《圆明园四十景图咏》绢画到构件清单、举折曲线与屋顶生成，附踩过的三个坑。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="PoeticAlps 技术手记" href="../feed.xml">
+<link rel="stylesheet" href="../css/main.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="PoeticAlps">
+<meta property="og:title" content="用 Blender bpy“写”出一座圆明园 — PoeticAlps">
+<meta property="og:description" content="程序化考据建模：127 行构件清单、举折曲线生成全部屋顶，以及踩过的三个坑。">
+<meta property="og:url" content="https://poeticalps.github.io/posts/bpy-procedural-modeling.html">
+<meta property="og:image" content="https://poeticalps.github.io/assets/fangpu-fine.jpg">
+</head>
+<body>
+<nav>
+  <a href="../index.html">首页</a>
+  <a href="../projects.html">项目</a>
+  <a class="current" href="../blog.html">博客</a>
+  <a href="https://github.com/PoeticAlps" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<main>
+  <p class="small muted"><a href="../blog.html">← 返回博客索引</a></p>
+<article class="article">
+    <h2 class="a-title">用 Blender bpy“写”出一座圆明园</h2>
+    <div class="a-meta">2026-11 · 程序化建模 · Blender · 文化遗产 · 约 8 分钟</div>
+
+    <p>「重生·圆明园」的核心难题不是渲染，是<b>建模</b>：一座已经消失的园林，四十个景区、上百座建筑，靠手工在 Blender 里点一个斗拱一个望柱，做到地老天荒也做不完。</p>
+    <p>我的解法是把整座园林当成<b>一段带考据注释的 Python 程序</b>来“写”：Blender 的 bpy 接口无头运行，从《圆明园四十景图咏》和清宫档案里提取的形制参数作为输入，输出整个建筑群。三个景区的建模脚本一共 3,437 行，每一行构件代码旁边都标着它对应的历史依据。</p>
+
+    <h3>从一幅绢画到一张构件清单</h3>
+    <p>方壶胜境的依据是乾隆九年（1744）绘制的《四十景图咏》绢画：中央两层楼阁耸峙、左右亭座相拱、白玉台基层层自水中升起、九曲桥相连。把画面翻译成构件清单，是一张 127 行的表——须弥座五层线脚、檐柱六根、额枋三件、斗拱每开间四朵、格扇、平座栏杆、重檐歇山顶、内檐天花。</p>
+
+    <h3>举折曲线：中国屋顶的灵魂</h3>
+    <p>中国屋顶的坡度不是直线，是“檐缓脊陡”的<b>举折曲线</b>。在脚本里，屋面按环带生成：第 i 环的高度取 <code>h × (i/n)^1.45</code>——指数大于 1，天然形成檐缓脊陡；檐口再按角部系数上翘，就是飞檐。这一个函数生成了全部攒尖、庑殿、歇山顶。</p>
+    <pre>z = h * (i/n) ** 1.45   # 举折:檐缓脊陡</pre>
+
+    <h3>踩过的三个坑</h3>
+    <p><b>坑一：屋顶全局飞走。</b>屋顶生成函数没有位置参数，所有屋顶都落在世界原点——主轴线上的建筑离原点近，看上去“差不多对”；六十米外的亭子，屋顶就完全脱节了。修复：给屋顶系统加 ox/oy 偏移，并让依赖它的瓦垄、宝顶、垂脊全部继承。</p>
+    <p><b>坑二：相机扎进屋面。</b>模型变大后，预置的游览机位参数没跟着调，三个景区的相机直接扎进屋顶里。教训：凡是写死的“预设视角”，都要跟着资产演变重新验收。</p>
+    <p><b>坑三：压缩即毁容。</b>meshopt 量化把坐标压进 int16，大跨度场景里屋顶几何直接退化。最终选择放弃压缩直出 GLB——9MB 换完整几何，值得。</p>
+
+    <h3>为什么值得</h3>
+    <p>这套管线最值钱的不是模型本身，是<b>可复用性</b>：换一组考据参数，同一套函数就能生成另一个景区。 forty 景的其余三十七景，理论上都是同一个程序的 different 参数。这也是我给大赛答辩准备的核心论点：程序化考据建模，让“消失的园林”具备了被逐景“重新编译”的可能。</p>
+  </article>
+
+  <div class="a-sep"></div>
+  <p class="small muted">开源实现：<a href="https://github.com/PoeticAlps/--3d" target="_blank" rel="noopener">重生·圆明园</a>（bpy 脚本与 three.js 场景）· <a href="https://github.com/PoeticAlps/vocalize" target="_blank" rel="noopener">vocalize</a> 等项目同栈。</p>
+</main>
+
+<footer>
+  © 2026 PoeticAlps · 由 GitHub Pages 托管 · 模板：Jon Barron website（改版）
+</footer>
+</body>
+</html>

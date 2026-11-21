@@ -121,6 +121,13 @@ footer {
 .article ul { padding-left: 20px; }
 .article li { margin: 5px 0; }
 
+/* 博客索引条目 */
+.post-item { margin: 26px 0; }
+.post-item .a-title { margin-bottom: 4px; }
+.post-item .a-title a { color: var(--text); }
+.post-item .a-title a:hover { color: var(--link); }
+.post-sum { margin: 8px 0 6px; }
+
 /* 深色模式:跟随系统 prefers-color-scheme */
 @media (prefers-color-scheme: dark) {
   :root {

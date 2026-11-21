@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PoeticAlps · 技术手记</title>
+    <link>https://poeticalps.github.io/blog.html</link>
+    <description>程序化考据建模与 three.js 水面氛围：真实踩过的坑、可直接抄的参数清单。</description>
+    <language>zh-CN</language>
+    <copyright>© 2026 PoeticAlps</copyright>
+    <lastBuildDate>Mon, 16 Nov 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://poeticalps.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>用 Blender bpy“写”出一座圆明园</title>
+      <link>https://poeticalps.github.io/posts/bpy-procedural-modeling.html</link>
+      <guid isPermaLink="true">https://poeticalps.github.io/posts/bpy-procedural-modeling.html</guid>
+      <pubDate>Mon, 09 Nov 2026 09:00:00 +0800</pubDate>
+      <description>把整座园林当成一段带考据注释的 Python 程序来“写”：从《四十景图咏》绢画翻译出 127 行构件清单，用举折曲线生成全部攒尖、庑殿、歇山顶，以及踩过的三个坑。</description>
+      <category>程序化建模</category>
+      <category>Blender bpy</category>
+      <category>文化遗产</category>
+    </item>
+    <item>
+      <title>让 three.js 水面“开光影”</title>
+      <link>https://poeticalps.github.io/posts/threejs-water-atmosphere.html</link>
+      <guid isPermaLink="true">https://poeticalps.github.io/posts/threejs-water-atmosphere.html</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0800</pubDate>
+      <description>同样是 Water.js，差距全在参数与氛围：水面三层结构、170 个方向一致的风浪椭球，以及一条断一环全白搭的氛围链，附可直接抄的参数清单。</description>
+      <category>three.js</category>
+      <category>渲染管线</category>
+      <category>氛围调校</category>
+    </item>
+  </channel>
+</rss>
