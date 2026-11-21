@@ -37,10 +37,22 @@ main { max-width: 920px; margin: 0 auto; padding: 34px 20px 70px; }
 }
 .profile .photo img { width: 100%; display: block; }
 .photo-placeholder {
-  aspect-ratio: 4/4.6; background: #eef2f6; border: 1px dashed #c3cfda;
-  display: flex; align-items: center; justify-content: center;
-  color: #9aa9b8; font-size: .95rem;
+  aspect-ratio: 4/4.6;
+  background: linear-gradient(145deg, #e9eff6 0%, #dbe3ed 52%, #cdd9e6 100%);
+  border: 1px solid #c3cfda;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; color: #7d8fa1;
   font-family: -apple-system, "PingFang SC", sans-serif;
+}
+.photo-placeholder .ph-mark {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 2.6rem; font-weight: 700; line-height: 1;
+  letter-spacing: .16em; text-indent: .16em;
+  color: #5d7f9c;
+}
+.photo-placeholder .ph-note {
+  font-size: .74rem; letter-spacing: .34em; text-indent: .34em;
+  color: #93a5b6;
 }
 .profile .info { flex: 1; border-left: 3px solid var(--accent); padding-left: 22px; }
 .profile .name-zh { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
